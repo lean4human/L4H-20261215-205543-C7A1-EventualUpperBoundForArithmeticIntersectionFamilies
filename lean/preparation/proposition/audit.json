@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 不进入量化范围。取 n₀=0 时包括 n=1。把任意整数阈值增大到 max(0,n₀) 保持最终性质，因此阈值限制为非负整数等价。",
+      "clause": "eventual-threshold",
+      "conclusion": "这正是原问所求的最终一致上界。其否定为对每个阈值都存在更大的 n 及一族超界的合法成员。",
+      "definitions": "底集大小 n 和阈值 n₀ 用自然数表示。两种语言都要求严格大于阈值。",
+      "dependencies": "Simonovits–Sós 1981 印刷第 371 页，Open Problems，Problem 1。Lean 用自然数上的严格序。",
+      "hypotheses": "n₀<n 已推出 n≥1，与两种语言假设段的正整数条件一致。",
+      "nonvacuity": "任给 n₀，n=max(5,n₀+1) 落在严格阈值之后。Szabó 的构造在这个 n 给出超界集族。",
+      "quantifiers": "先存在同一个阈值 n₀，再对每个 n>n₀ 和每个集族 F 量化。阈值不随 n 或 F 变化。",
+      "scope_and_credit": "统一阈值来自两位作者的原问。Szabó 1999 第 5 节给出任意阈值之后的反例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时底集恰为 {1}。空族满足上界，因而允许空族不会改变只考虑非空集族的最终性质。",
+      "clause": "ground-set-and-family",
+      "conclusion": "Lean 的 F.card 计数互异子集，与原刊的 N 和双语稿的 |F| 对应。",
+      "definitions": "外层 Finset 表示互异成员构成的有限集族，内层 Finset 表示自然数有限子集。Finset.Icc 1 n 包含两个端点。",
+      "dependencies": "原刊第 363 页的区间约定、第 365 页定理 3 的成员条件。Lean 只依赖 Mathlib 的 Finset 和闭区间。",
+      "hypotheses": "所有成员使用同一个底集 {1,…,n}。区间本身有限，其中的任何子集族都可用两层 Finset 表示。",
+      "nonvacuity": "对任意 n≥1，单成员族 {{1}} 合法。n≥2 时还可取 {{1},{1,2}}。",
+      "quantifiers": "在每个合格的 n 下遍历所有有限集族，并对 F 中每个 A 要求 A⊆[1,n]。",
+      "scope_and_credit": "定理 3 的底集是 [1,n]，成员是任意子集。集族中可以有本身并非等差数列的成员。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "|F|≤1 时没有不同成员对。单点交集和两点交集允许，空交集排除。全族共同交集可以为空。",
+      "clause": "distinct-pair-intersections",
+      "conclusion": "每个被检验的 A∩B 都是非空等差数列。成员本身只需满足给定的底集条件。",
+      "definitions": "A∩B 是两个子集的有限集交集，erdos272NonemptyArithmeticProgression 表示该交集属原刊的 P₁。",
+      "dependencies": "原刊第 365 页定理 3 的 i<j 与第 363 页的 P₁ 定义。Szabó 作者稿第 3 页 Definition 1 采用同一条件。",
+      "hypotheses": "A 和 B 都属于 F 且 A≠B。该检验允许两两交集各自包含不同的点。",
+      "nonvacuity": "底集 [1,3] 上 {{1,2},{1,3},{2,3}} 的两两交集各为单点且没有共同点，说明该假设有实际许可的非星形集族。",
+      "quantifiers": "对 F 中每两个不同成员检验交集。Lean 的有序检验因交集可交换而等价于原文只写 i<j。",
+      "scope_and_credit": "第 371 页 Problem 1 继承定理 3 的交集假设。定理 1 和 2 的 k≥2 属于原刊的另外两个定理。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "length=1 时取公差 1 即可。任意两点 x<y 可取 d=y−x、length=2。length=0 和 d=0 都被排除。",
+      "clause": "progression-definition",
+      "conclusion": "Lean 定义表现的是至少一项的有限等差数列，正公差和自然数编码对本题的交集完整适用。",
+      "definitions": "Finset.range length 的像为 {a+jd:0≤j<length}。正公差使映射单射，实际项数就是 length。",
+      "dependencies": "原刊第 363 页把 Pₖ 定义为至少 k 项的等差数列，第 364 页明确讨论允许交集恰为一项。",
+      "hypotheses": "Lean 明确写 0<d 和 0<length。双语稿允许整数首项，满足底集条件的非空交集的首项必在 [1,n]，因此可用自然数见证。",
+      "nonvacuity": "例如 {1} 取 a=1、d=1、length=1，{1,3} 取 a=1、d=2、length=2。",
+      "quantifiers": "对每个合格交集可分别选择首项 a、公差 d 和项数 length。索引 j 从 0 到 length−1。",
+      "scope_and_credit": "最小交集长度取 1。等差结构属于交集，阈值适用于底集大小。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n≥1 保证自然数 n−1 与通常减法一致。n=1、2 时二项式为零。Szabó 构造在 n=4 时等于上界 7，在 n=5 时规模 12 严格超过上界 11。",
+      "clause": "cardinality-bound",
+      "conclusion": "目标是非严格上界 |F|≤C(n−1,2)+n。原刊第 364 页式 (4) 给出 C(n−1,2)+n=C(n,2)+1，该恒等式对 n≥1 成立。",
+      "definitions": "原刊 N 对应 F.card。二项式的上项是 n−1，下项是 2，另加 n。",
+      "dependencies": "以第 371 页原刊页图为上界公式依据，第 364 页式 (4) 核对等价式。Lean 使用 Nat.choose。",
+      "hypotheses": "只使用前列底集、不同成员对及非空等差交集条件。",
+      "nonvacuity": "固定一个 c 的至多三元子集族可达到原预测值。Szabó 对每个 n≥5 多构造 floor((n−1)/4) 个成员。",
+      "quantifiers": "每个超过统一阈值的 n 上，对每个合格集族的基数逐一比较。",
+      "scope_and_credit": "1981 年第 365 页式 (5) 给出较弱的上界。1999 年第 5 节的构造否证这个精确最终界。母题要求确定每个底集大小对应的最大值。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dde436488ff0e8bfd3407e49bab514e52e643b33a7162683ecb0104048a4f2ae",
+  "repository": "lean4human/L4H-20261215-205543-C7A1-EventualUpperBoundForArithmeticIntersectionFamilies",
+  "reviewer_operation": "site-review-14II55m8XOFcxPaY3cBvfeM_mBwpicdnM8BU82C737k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊第 371 页 Problem 1 明确要求判定一个最终上界，第 365 页 Theorem 3 及第 363 页 P₁ 定义给出全部假设。固定目标对该陈述及其否定都保留原问的验收范围。原文式 (4) 给出 C(n−1,2)+n=C(n,2)+1。Szabó 1999 §5 取 c=ceil(n/2)，从全部含 c 的至多三元子集出发。令 x 遍历 1≤x≤floor((n−1)/4)。此范围保证 c−2x≥1、c+2x≤n。每个 x 加入以 c 为中点、步长 x 的五项等差数列及各删去一个端点的两个四项数列，删去 {c−2x,c,c+x} 和 {c−x,c,c+2x}。剩余旧成员之间交于一或两点。旧成员与新成员若交于三点，则交集是新成员的含 c 三元子集。仅有的两个非等差可能已删去。任意两个新成员都含 c，交集是在共同区间内从 c 按两公差的最小公倍数取点的非空等差数列。不同 x 的新增成员由公差区分。删除的两类三元组按 c 左右的偏移绝对值分别具有 2:1、1:2 的比值，各自的较小偏移唯一确定 x。于是族的大小恰为 C(n,2)+1+floor((n−1)/4)，每个 n≥5 均超过提议上界。对任意 n₀ 取 n=max(5,n₀+1)，即得完整的书面否证。管理快照已将该引文标为 prior-solution，原始形式按 1981 年所选出处保留 open-question。",
+  "source_digest": "2898aae43c9e622e5bdb14943a98de3c9182afe0538b4f9289c2ca8b18cd92ba",
+  "target_id": "proposition"
+}

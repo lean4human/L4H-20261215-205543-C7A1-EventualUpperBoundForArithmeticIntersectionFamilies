@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist an integer $n_0\\ge 0$ such that, for every integer $n>n_0$, every family satisfying the assumptions below obeys",
+      "id": "eventual-threshold",
+      "lean_fragment": "  ∃ n₀ : ℕ, ∀ n : ℕ, n₀ < n →\n    ∀ F : Finset (Finset ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, let $\\mathcal F$ be a family of distinct subsets of $[n]=\\{1,\\ldots,n\\}$.",
+      "id": "ground-set-and-family",
+      "lean_fragment": "    ∀ F : Finset (Finset ℕ),\n      (∀ A ∈ F, A ⊆ Finset.Icc 1 n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every two distinct members $A,B\\in\\mathcal F$, assume that $A\\cap B$ is a nonempty arithmetic progression.",
+      "id": "distinct-pair-intersections",
+      "lean_fragment": "      (∀ A ∈ F, ∀ B ∈ F, A ≠ B → erdos272NonemptyArithmeticProgression (A ∩ B)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nonempty arithmetic progression is a set $\\{a+jd:0\\le j<\\ell\\}$ with integer $a$, positive integer common difference $d$, and positive integer length $\\ell$. Singletons and two-element sets count as arithmetic progressions.",
+      "id": "progression-definition",
+      "lean_fragment": "def erdos272NonemptyArithmeticProgression (S : Finset ℕ) : Prop :=\n  ∃ a d length : ℕ, 0 < d ∧ 0 < length ∧\n    S = (Finset.range length).image (fun j => a + j * d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$|\\mathcal F|\\le\\binom{n-1}{2}+n.$$",
+      "id": "cardinality-bound",
+      "lean_fragment": "      F.card ≤ Nat.choose (n - 1) 2 + n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6c4dfc7c1be755bc341973f3bbcbbdbb2d5e13c2",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the proposed bound, a single threshold for all ground-set sizes, and the intersection condition for distinct members. Its negation states that counterexamples exist above every threshold.",
+      "credit": "Miklós Simonovits and Vera T. Sós posed the question in 1981. Tibor Szabó refuted the proposed bound in Section 5 of his 1999 paper by constructing a larger family for every ground-set size of at least five.",
+      "motivation": "Families of small subsets through one fixed point attain the size in the proposed upper bound. The question asks whether this construction gives the largest possible size once the ground set is large enough.",
+      "statement": "Does there exist an integer $n_0\\ge 0$ such that, for every integer $n>n_0$, every family satisfying the assumptions below obeys\n\n$$|\\mathcal F|\\le\\binom{n-1}{2}+n.$$",
+      "title": "Simonovits and Sós’s eventual upper bound for families with nonempty arithmetic progression intersections"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定了原问的上界、对所有底集大小统一的阈值以及不同成员的交集条件。命题的否定表述为每个阈值之上都有反例。",
+      "credit": "Miklós Simonovits 与 Vera T. Sós 于 1981 年提出此问。Tibor Szabó 在 1999 年论文第 5 节中为每个大小至少为五的底集构造出更大的集族，否证了该上界。",
+      "motivation": "取包含同一个固定元素的所有至多三元子集，便达到原问提出的上界。作者询问底集足够大时，这个构造是否达到最大规模。",
+      "statement": "是否存在非负整数 $n_0$，使得对每个整数 $n>n_0$，满足下列假设的每个集族都满足\n\n$$|\\mathcal F|\\le\\binom{n-1}{2}+n.$$",
+      "title": "Simonovits 与 Sós 关于非空等差交集集族的最终上界问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-205543-C7A1-EventualUpperBoundForArithmeticIntersectionFamilies",
+  "review_scope": {
+    "boundary_cases": "允许 n=1 在 n₀=0 时进入范围。允许单点、两点交集，排除空交集。Szabó 的构造在 n≤4 时净增为零，在每个 n≥5 时严格超界。",
+    "correspondence": {
+      "conclusion": "Problem 1 问某一统一阈值之后是否总有 N≤C(n−1,2)+n。定理 3 的式 (5) 本身是 N≤C(n−1,2)+(π²/24)n²+O(n^(5/3)(log n)^3)。",
+      "correspondence": "冻结稿和 Lean 保持相同的阈值顺序、整数底集、互异成员对、最小交集长度及二项式位置。两种语言均与管理回读内容相符。",
+      "definitions": "第 363 页、PDF 第 1 页规定 Pₖ 为至少 k 项的等差数列，故 P₁ 恰为非空等差数列。原刊第 364 页还明确允许单点交集。",
+      "hypotheses": "第 365 页定理 3 量化 [1,n] 的子集 A₁,…,A_N，并对每个 1≤i<j≤N 要求 Aᵢ∩Aⱼ∈P₁。成员本身可以是任意子集，共同元素并非必要。",
+      "reviewer": "site-review-14II55m8XOFcxPaY3cBvfeM_mBwpicdnM8BU82C737k",
+      "scope": "本题固定第 371 页 Problem 1 的真假。Erdős 第 272 题还询问随 n 变化的精确最大值。第 372 页讨论极值结构，Szabó 第 6 节另问线性误差和共同点。",
+      "source_statement": "Simonovits–Sós 1981，印刷第 371 页、PDF 第 9 页，Open Problems，Problem 1。原句为“Can one prove that N ≤ \\binom{n-1}{2}+n in Theorem 3 if n > n₀?”。"
+    },
+    "dependencies": "原刊印刷第 363–365、371 页与 Szabó 作者稿第 3、4、21–22 页。Lean 目标自身只导入 Mathlib。固定 FormalConjectures 题档用于核对母题的对象和范围。",
+    "domains": "n 和 n₀ 用自然数表示。n>n₀ 已涵盖正整数底集条件。两层 Finset 对应不同子集组成的集族。等差数列的首项位于交集，因而处于 [1,n]。",
+    "nonvacuity": "对所有正 n 均存在合格集族。任取 n₀，令 n=max(5,n₀+1)，Szabó 第 5 节给出超过上界的合格族。",
+    "preparer": "site-publication-6c4dfc7c1be755bc341973f3bbcbbdbb2d5e13c2",
+    "reviewer": "site-review-14II55m8XOFcxPaY3cBvfeM_mBwpicdnM8BU82C737k",
+    "source_sha256": "2898aae43c9e622e5bdb14943a98de3c9182afe0538b4f9289c2ca8b18cd92ba",
+    "target_digest": "d217c457c81c9a61c6ab47a6d60c815de8c7c2fb9dd4d334c505e045a793376a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Miklós Simonovits",
+      "Vera T. Sós"
+    ],
+    "locator": "Intersection properties of subsets of integers (1981), p. 371 (PDF p. 9), Open Problems, Problem 1, referring to Theorem 3 on p. 365 (PDF p. 3).",
+    "path": "README.md",
+    "prior_credit": "Miklós Simonovits and Vera T. Sós posed the explicit eventual upper bound. Tibor Szabó’s 1999 construction in Section 5 refutes it at every ground-set size of at least five.",
+    "revision": "6c4dfc7c1be755bc341973f3bbcbbdbb2d5e13c2",
+    "sha256": "2898aae43c9e622e5bdb14943a98de3c9182afe0538b4f9289c2ca8b18cd92ba"
+  },
+  "source_digest": "2898aae43c9e622e5bdb14943a98de3c9182afe0538b4f9289c2ca8b18cd92ba",
+  "sources": {
+    "README.md": {
+      "sha256": "2898aae43c9e622e5bdb14943a98de3c9182afe0538b4f9289c2ca8b18cd92ba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef erdos272NonemptyArithmeticProgression (S : Finset ℕ) : Prop :=\n  ∃ a d length : ℕ, 0 < d ∧ 0 < length ∧\n    S = (Finset.range length).image (fun j => a + j * d)\n\ndef wishpool_target_prop : Prop :=\n  ∃ n₀ : ℕ, ∀ n : ℕ, n₀ < n →\n    ∀ F : Finset (Finset ℕ),\n      (∀ A ∈ F, A ⊆ Finset.Icc 1 n) →\n      (∀ A ∈ F, ∀ B ∈ F, A ≠ B → erdos272NonemptyArithmeticProgression (A ∩ B)) →\n      F.card ≤ Nat.choose (n - 1) 2 + n\n",
+    "state": "preparing",
+    "target_digest": "d217c457c81c9a61c6ab47a6d60c815de8c7c2fb9dd4d334c505e045a793376a"
+  },
+  "target_id": "proposition"
+}

@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-205543-C7A1-EventualUpperBoundForArithmeticIntersectionFamilies",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d217c457c81c9a61c6ab47a6d60c815de8c7c2fb9dd4d334c505e045a793376a",
+      "source": {
+        "revision": "5088ce91523ee49f695a516b5081926db7f68484",
+        "path": "README.md",
+        "sha256": "0217d14505821417bf8fb2ee163fbad34bae48477b3660698acbd626404a1981",
+        "authors": [
+          "Miklós Simonovits",
+          "Vera T. Sós"
+        ],
+        "locator": "Intersection properties of subsets of integers (1981), p. 371 (PDF p. 9), Open Problems, Problem 1, referring to Theorem 3 on p. 365 (PDF p. 3).",
+        "prior_credit": "Miklós Simonovits and Vera T. Sós posed the explicit eventual upper bound. Tibor Szabó’s 1999 construction in Section 5 refutes it at every ground-set size of at least five."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist an integer $n_0\\ge 0$ such that, for every integer $n>n_0$, every family satisfying the assumptions below obeys\n\n$$|\\mathcal F|\\le\\binom{n-1}{2}+n.$$",
+          "title": "Simonovits and Sós’s eventual upper bound for families with nonempty arithmetic progression intersections",
+          "value": "The target fixes the explicit bound and its quantifiers, so a formal disproof can certify that counterexamples occur above every proposed threshold."
+        },
+        "zh": {
+          "statement": "是否存在非负整数 $n_0$，使得对每个整数 $n>n_0$，满足下列假设的每个集族都满足\n\n$$|\\mathcal F|\\le\\binom{n-1}{2}+n.$$",
+          "title": "Simonovits 与 Sós 关于非空等差交集集族的最终上界问题",
+          "value": "形式化固定原问的上界和量词，使 Lean 可以核验任意候选阈值之上都存在反例。"
+        }
+      }
+    }
+  }
 }
